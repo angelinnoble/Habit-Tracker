@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habitum — Track Your Rituals</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ───────────────────────── LOGIN PAGE ───────────────────────── -->
+<div id="page-login" class="page active">
+  <div class="login-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="login-container">
+    <div class="login-art">
+      <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+        <!-- Moon -->
+        <circle cx="200" cy="140" r="80" fill="url(#moonGrad)" opacity="0.9"/>
+        <circle cx="230" cy="120" r="60" fill="#0d0d14" opacity="0.6"/>
+        <!-- Stars -->
+        <g class="stars-group">
+          <circle cx="80" cy="60" r="2" fill="#e8d5a3" opacity="0.8"/>
+          <circle cx="340" cy="80" r="1.5" fill="#e8d5a3" opacity="0.6"/>
+          <circle cx="50" cy="200" r="1" fill="#e8d5a3" opacity="0.7"/>
+          <circle cx="370" cy="180" r="2" fill="#e8d5a3" opacity="0.5"/>
+          <circle cx="120" cy="30" r="1.5" fill="#e8d5a3" opacity="0.9"/>
+          <circle cx="300" cy="50" r="1" fill="#e8d5a3" opacity="0.8"/>
+          <circle cx="60" cy="140" r="1" fill="#e8d5a3" opacity="0.6"/>
+        </g>
+        <!-- Plant / growth symbol -->
+        <path d="M200 460 L200 300" stroke="#4a7c59" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M200 380 Q160 340 130 310 Q170 320 200 360" fill="#4a7c59" opacity="0.8"/>
+        <path d="M200 340 Q240 300 270 275 Q235 290 200 325" fill="#5a9469" opacity="0.7"/>
+        <path d="M200 420 Q230 390 255 370 Q225 385 200 410" fill="#4a7c59" opacity="0.6"/>
+        <!-- Circular habit ring -->
+        <circle cx="200" cy="250" r="55" stroke="#c9a96e" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+        <circle cx="200" cy="250" r="42" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
+        <!-- Dots on ring -->
+        <circle cx="200" cy="195" r="4" fill="#c9a96e" opacity="0.9"/>
+        <circle cx="249" cy="222" r="3" fill="#c9a96e" opacity="0.6"/>
+        <circle cx="249" cy="278" r="3" fill="#c9a96e" opacity="0.4"/>
+        <circle cx="200" cy="305" r="4" fill="#c9a96e" opacity="0.3"/>
+        <circle cx="151" cy="278" r="3" fill="#c9a96e" opacity="0.4"/>
+        <circle cx="151" cy="222" r="3" fill="#c9a96e" opacity="0.7"/>
+        <!-- Gradient defs -->
+        <defs>
+          <radialGradient id="moonGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f5e6c8"/>
+            <stop offset="100%" stop-color="#c9a96e"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <div class="login-tagline">
+        <span>Build rituals.</span>
+        <span>Become extraordinary.</span>
+      </div>
+    </div>
+
+    <div class="login-form-wrap">
+      <div class="brand-mark">
+        <div class="brand-icon">◈</div>
+        <h1 class="brand-name">Habitum</h1>
+      </div>
+
+      <div class="tab-switcher">
+        <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <div id="tab-login" class="auth-form">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" />
+        </div>
+        <div class="form-options">
+          <label class="checkbox-wrap">
+            <input type="checkbox"/> <span>Remember me</span>
+          </label>
+          <a href="#" class="link-subtle">Forgot password?</a>
+        </div>
+        <button class="btn-primary" onclick="doLogin()">Enter the Ritual</button>
+        <p id="login-error" class="form-error"></p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="tab-register" class="auth-form hidden">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Min 6 characters" />
+        </div>
+        <button class="btn-primary" onclick="doRegister()">Begin Your Journey</button>
+        <p id="reg-error" class="form-error"></p>
+      </div>
+
+      <p class="login-demo">Demo: use any email + password (6+ chars)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── APP SHELL ───────────────────────── -->
+<div id="page-app" class="page">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand-mark sm">
+        <div class="brand-icon">◈</div>
+        <span class="brand-name">Habitum</span>
+      </div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="user-card" id="nav-user-card">
+      <div class="user-avatar" id="nav-avatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="nav-username">User</div>
+        <div class="user-streak" id="nav-streak">🔥 0 day streak</div>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" onclick="showSection('dashboard')">
+        <span class="nav-icon">◉</span> Dashboard
+      </a></li>
+      <li><a href="#" class="nav-link" onclick="showSection('habits')">
+        <span class="nav-icon">◈</span> My Habits
+      </a></li>
+      <li><a href="#" class="nav-link" onclick="showSection('analytics')">
+        <span class="nav-icon">◎</span> Analytics
+      </a></li>
+      <li><a href="#" class="nav-link" onclick="showSection('journal')">
+        <span class="nav-icon">◇</span> Journal
+      </a></li>
+      <li><a href="#" class="nav-link" onclick="showSection('settings')">
+        <span class="nav-icon">⊙</span> Settings
+      </a></li>
+    </ul>
+
+    <button class="btn-logout" onclick="doLogout()">⟵ Sign Out</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2 class="page-title" id="page-title">Dashboard</h2>
+        <div class="date-badge" id="today-date"></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-add-habit" onclick="openModal('add-habit-modal')">+ New Habit</button>
+        <div class="avatar-btn" id="topbar-avatar" onclick="showSection('settings')">A</div>
+      </div>
+    </header>
+
+    <!-- ── DASHBOARD ── -->
+    <section id="section-dashboard" class="section active">
+      <div class="stats-row">
+        <div class="stat-card" style="--accent:#c9a96e">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-streak">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#6ea8c9">
+          <div class="stat-icon">✓</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-today">0/0</div>
+            <div class="stat-label">Today's Habits</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#a96ec9">
+          <div class="stat-icon">◎</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-completion">0%</div>
+            <div class="stat-label">Weekly Rate</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#6ec9a3">
+          <div class="stat-icon">★</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Total Habits</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Habits -->
+      <div class="content-card">
+        <div class="card-header">
+          <h3>Today's Rituals</h3>
+          <div class="progress-text" id="daily-progress-text">0 of 0 complete</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="daily-progress-bar" style="width:0%"></div>
+        </div>
+        <div id="today-habits-list" class="habits-list">
+          <div class="empty-state">
+            <div class="empty-icon">◈</div>
+            <p>No habits yet. Add your first ritual!</p>
+            <button class="btn-secondary" onclick="openModal('add-habit-modal')">Add Habit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Heatmap -->
+      <div class="content-card">
+        <div class="card-header"><h3>This Week</h3></div>
+        <div id="week-heatmap" class="week-heatmap"></div>
+      </div>
+
+      <!-- Quote -->
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <p class="quote-text" id="daily-quote">We are what we repeatedly do. Excellence, then, is not an act but a habit.</p>
+        <p class="quote-author" id="daily-quote-author">— Aristotle</p>
+      </div>
+    </section>
+
+    <!-- ── HABITS ── -->
+    <section id="section-habits" class="section">
+      <div class="habits-toolbar">
+        <div class="search-wrap">
+          <input type="text" id="habit-search" placeholder="Search habits…" oninput="renderHabitsList()" />
+        </div>
+        <div class="filter-wrap">
+          <select id="habit-filter" onchange="renderHabitsList()">
+            <option value="all">All Categories</option>
+            <option value="health">Health</option>
+            <option value="mind">Mind</option>
+            <option value="fitness">Fitness</option>
+            <option value="productivity">Productivity</option>
+            <option value="social">Social</option>
+            <option value="creativity">Creativity</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="habits-grid" class="habits-grid"></div>
+    </section>
+
+    <!-- ── ANALYTICS ── -->
+    <section id="section-analytics" class="section">
+      <div class="analytics-grid">
+        <div class="content-card">
+          <div class="card-header"><h3>30-Day Completion</h3></div>
+          <div id="heatmap-grid" class="heatmap-grid"></div>
+        </div>
+        <div class="content-card">
+          <div class="card-header"><h3>Habit Performance</h3></div>
+          <div id="habit-bars" class="habit-bars"></div>
+        </div>
+        <div class="content-card wide">
+          <div class="card-header"><h3>Weekly Overview</h3></div>
+          <div id="weekly-chart" class="weekly-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── JOURNAL ── -->
+    <section id="section-journal" class="section">
+      <div class="journal-layout">
+        <div class="content-card journal-editor-card">
+          <div class="card-header">
+            <h3>Daily Reflection</h3>
+            <span class="journal-date" id="journal-date-display"></span>
+          </div>
+          <div class="mood-selector">
+            <span class="mood-label">Today's mood:</span>
+            <div class="mood-options">
+              <button class="mood-btn" data-mood="5" onclick="selectMood(5)">😄</button>
+              <button class="mood-btn" data-mood="4" onclick="selectMood(4)">🙂</button>
+              <button class="mood-btn" data-mood="3" onclick="selectMood(3)">😐</button>
+              <button class="mood-btn" data-mood="2" onclick="selectMood(2)">😔</button>
+              <button class="mood-btn" data-mood="1" onclick="selectMood(1)">😞</button>
+            </div>
+          </div>
+          <textarea id="journal-text" placeholder="What did you accomplish today? What will you do better tomorrow?…" rows="8"></textarea>
+          <button class="btn-primary" onclick="saveJournalEntry()">Save Entry</button>
+        </div>
+        <div class="content-card journal-entries-card">
+          <div class="card-header"><h3>Past Entries</h3></div>
+          <div id="journal-entries-list" class="journal-entries-list">
+            <div class="empty-state"><div class="empty-icon">◇</div><p>No entries yet.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SETTINGS ── -->
+    <section id="section-settings" class="section">
+      <div class="settings-layout">
+
+        <div class="content-card">
+          <div class="card-header"><h3>Profile</h3></div>
+          <div class="settings-avatar-row">
+            <div class="settings-avatar" id="settings-avatar">A</div>
+            <div>
+              <div class="user-name-big" id="settings-username-display">User</div>
+              <div class="user-email-disp" id="settings-email-display">user@example.com</div>
+            </div>
+          </div>
+          <div class="form-group"><label>Display Name</label><input type="text" id="settings-name" placeholder="Your name"/></div>
+          <div class="form-group"><label>Email</label><input type="email" id="settings-email" placeholder="you@example.com"/></div>
+          <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header"><h3>Appearance</h3></div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Theme</div>
+              <div class="setting-sub">Switch between dark & light</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="theme-toggle" onchange="toggleTheme(this)"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Accent Color</div>
+              <div class="setting-sub">Personalize your experience</div>
+            </div>
+            <div class="accent-swatches">
+              <div class="swatch" style="background:#c9a96e" onclick="setAccent('#c9a96e','#a8824a')" title="Gold"></div>
+              <div class="swatch" style="background:#6ea8c9" onclick="setAccent('#6ea8c9','#4a82a8')" title="Blue"></div>
+              <div class="swatch" style="background:#a96ec9" onclick="setAccent('#a96ec9','#8a4aaa')" title="Purple"></div>
+              <div class="swatch" style="background:#6ec9a3" onclick="setAccent('#6ec9a3','#4aaa82')" title="Mint"></div>
+              <div class="swatch" style="background:#c96e6e" onclick="setAccent('#c96e6e','#aa4a4a')" title="Rose"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header"><h3>Notifications</h3></div>
+          <div class="setting-row">
+            <div><div class="setting-title">Daily Reminder</div><div class="setting-sub">Get reminded to log habits</div></div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notif-daily" checked/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">Streak Alerts</div><div class="setting-sub">Notify before streak breaks</div></div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notif-streak" checked/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">Weekly Report</div><div class="setting-sub">Sunday analytics summary</div></div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notif-weekly"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header"><h3>Data</h3></div>
+          <div class="settings-actions">
+            <button class="btn-secondary" onclick="exportData()">⬇ Export Data (JSON)</button>
+            <button class="btn-danger" onclick="confirmClear()">✕ Clear All Data</button>
+          </div>
+          <p class="settings-note">Your data is stored locally in your browser.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ─────────────────────── MODALS ─────────────────────── -->
+
+<!-- Add/Edit Habit Modal -->
+<div id="add-habit-modal" class="modal-overlay" onclick="closeModalOutside(event,'add-habit-modal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="habit-modal-title">New Ritual</h3>
+      <button class="modal-close" onclick="closeModal('add-habit-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="habit-edit-id" value=""/>
+      <div class="form-group">
+        <label>Habit Name</label>
+        <input type="text" id="habit-name" placeholder="e.g. Meditate for 10 minutes"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="habit-category">
+            <option value="health">🌿 Health</option>
+            <option value="mind">🧠 Mind</option>
+            <option value="fitness">💪 Fitness</option>
+            <option value="productivity">⚡ Productivity</option>
+            <option value="social">🤝 Social</option>
+            <option value="creativity">🎨 Creativity</option>
+            <option value="other">◈ Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Frequency</label>
+          <select id="habit-frequency">
+            <option value="daily">Daily</option>
+            <option value="weekdays">Weekdays</option>
+            <option value="weekends">Weekends</option>
+            <option value="3x">3× per week</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Target (optional)</label>
+        <input type="text" id="habit-target" placeholder="e.g. 10 minutes, 2km, 1 chapter"/>
+      </div>
+      <div class="form-group">
+        <label>Color</label>
+        <div class="color-swatches" id="color-swatches"></div>
+      </div>
+      <div class="form-group">
+        <label>Icon</label>
+        <div class="icon-grid" id="icon-grid"></div>
+      </div>
+      <div class="form-group">
+        <label>Reminder Time</label>
+        <input type="time" id="habit-reminder" value="07:00"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('add-habit-modal')">Cancel</button>
+      <button class="btn-primary" onclick="saveHabit()">Save Ritual</button>
+    </div>
+  </div>
+</div>
+
+<!-- Habit Detail Modal -->
+<div id="habit-detail-modal" class="modal-overlay" onclick="closeModalOutside(event,'habit-detail-modal')">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h3 id="detail-habit-name">Habit Detail</h3>
+      <button class="modal-close" onclick="closeModal('habit-detail-modal')">✕</button>
+    </div>
+    <div class="modal-body" id="habit-detail-body">
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div id="confirm-modal" class="modal-overlay" onclick="closeModalOutside(event,'confirm-modal')">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3 id="confirm-title">Confirm</h3>
+      <button class="modal-close" onclick="closeModal('confirm-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message">Are you sure?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('confirm-modal')">Cancel</button>
+      <button class="btn-danger" id="confirm-ok-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- Confetti Canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
